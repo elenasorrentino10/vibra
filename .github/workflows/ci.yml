@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest
+      - name: Demo without Docker
+        run: python -m vibra.demo --out demo_out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo
+          path: |
+            demo_out/dashboard.png
+            demo_out/summary.json
+            models/model_card.json
+
+  stack:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: docker compose up -d --build
+      - name: Wait for one simulated day of data
+        run: |
+          for i in $(seq 1 100); do
+            n=$(docker compose exec -T timescaledb psql -U vibra -d vibra -tAc "select count(*) from predictions" 2>/dev/null || echo 0)
+            echo "predictions: ${n:-0}"
+            [ "${n:-0}" -ge 760 ] && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Check MQTT -> DB -> Grafana and the MLflow registry
+        run: python3 scripts/check_stack.py
+      - name: Screenshot of the Grafana dashboard
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          mkdir -p shots && python scripts/grafana_screenshot.py shots/grafana.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafana
+          path: shots/grafana.png
+      - name: Logs
+        if: always()
+        run: docker compose logs --no-color --tail 80
+      - name: Stop
+        if: always()
+        run: docker compose down -v

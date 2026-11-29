@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: TimescaleDB
+    uid: vibra-db
+    type: grafana-postgresql-datasource
+    url: timescaledb:5432
+    user: vibra
+    isDefault: true
+    secureJsonData:
+      password: vibra
+    jsonData:
+      database: vibra
+      sslmode: disable
+      timescaledb: true
+      postgresVersion: 1600
