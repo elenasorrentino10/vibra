@@ -93,6 +93,10 @@ pytest
 docker compose up -d --build     # or: make simulate
 ```
 
+![Grafana dashboard of the running stack](docs/img/grafana.png)
+
+*The Grafana dashboard, captured automatically by CI from the running stack. About five minutes of real time cover one simulated day. At the right edge the scenario starts again from midnight, so pump-02's health goes back up and its drift begins to fall.*
+
 - Grafana: http://localhost:3000 (dashboard "vibra · line A", read-only access without login)
 - MLflow: http://localhost:5000 (experiment `vibra`, models `vibra-anomaly` and `vibra-classifier`)
 - `python scripts/check_stack.py` checks that data flows from MQTT to the database, that every Grafana panel returns rows and that both models are registered. CI runs the same checks on every push.
