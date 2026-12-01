@@ -2,9 +2,9 @@
 
 **A motor changes its vibration before it fails. vibra listens to it, says when something is off and what the fault probably is, and also checks that the people working next to the machine have decent noise, light and climate.**
 
-![ci](https://github.com/elenasorrentino10/vibra/actions/workflows/ci.yml/badge.svg) ![status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![ci](https://github.com/elenasorrentino10/vibra/actions/workflows/ci.yml/badge.svg) ![version: v0.1](https://img.shields.io/badge/version-v0.1-blue))
 
-> 🚧 **Work in progress.** This repository is public while it is being built. Expect changes; see the roadmap below for what is done and what is next.
+> **Status: v0.1.** Complete and tested for this version. Limits and next steps are listed below.
 
 > **v0.1 is fully simulated.** No sensor yet: a physics-based simulator produces the vibration and the environment of a small production line. Every number below comes from that synthetic data. The physical bench comes in v0.3.
 
