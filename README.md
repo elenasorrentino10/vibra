@@ -2,7 +2,7 @@
 
 **A motor changes its vibration before it fails. vibra listens to it, says when something is off and what the fault probably is, and also checks that the people working next to the machine have decent noise, light and climate.**
 
-![ci](https://github.com/elenasorrentino10/vibra/actions/workflows/ci.yml/badge.svg) ![version: v0.1](https://img.shields.io/badge/version-v0.1-blue))
+![ci](https://github.com/elenasorrentino10/vibra/actions/workflows/ci.yml/badge.svg) ![version: v0.1](https://img.shields.io/badge/version-v0.1-blue)
 
 > **Status: v0.1.** Complete and tested for this version. Limits and next steps are listed below.
 
